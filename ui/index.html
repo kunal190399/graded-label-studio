@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Label Studio</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/studio.js" type="module"></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap mast">
+    <a class="brand" href="/"><span class="icon" aria-hidden="true"><i></i><i></i><i></i></span> Grade Label Studio</a>
+    <a class="doc-link" href="/docs">API docs ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><h1>Read a graded-card label.</h1><p>Extract catalogue fields, check the OCR, and export a print-ready label.</p></div>
+    <span id="engine" class="engine" hidden></span>
+  </section>
+  <div class="workspace">
+    <section class="panel source" aria-labelledby="source-title">
+      <div class="panel-head"><h2 id="source-title">Source scan</h2><span class="type" id="source-type"></span></div>
+      <figure class="stage">
+        <div class="plate" id="scan-holder">
+          <img id="scan" alt="Graded trading card scan" hidden>
+          <span class="region" id="region" hidden><span></span><span></span><span></span><span></span></span>
+        </div>
+        <figcaption id="zone" hidden>OCR region</figcaption>
+      </figure>
+      <form id="source-form">
+        <div class="source-controls">
+          <div><label for="samples">Sample scan</label><select id="samples"><option value="" disabled hidden>Uploaded image</option></select></div>
+          <div><label for="layout">Upload layout</label><select id="layout"><option value="auto">Auto-detect</option><option value="slab">Aligned slab</option><option value="label">Cropped label</option></select></div>
+        </div>
+        <div class="source-actions">
+          <label class="upload">Upload image <span aria-hidden="true">↑</span><input type="file" id="upload" accept="image/png,image/webp,image/jpeg"></label>
+          <button class="primary" id="extract" type="submit">Extract fields <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="filename" id="filename" hidden></p>
+      </form>
+      <p id="source-message" class="status" role="status"></p>
+    </section>
+    <section class="panel fields-panel" aria-labelledby="fields-title">
+      <div class="panel-head"><h2 id="fields-title">Extracted fields</h2><span class="summary" id="summary" role="status">Waiting for scan</span></div>
+      <p class="guidance">Check the values against the scan before generating a label.</p>
+      <form id="print-form">
+        <div id="fields" class="fields"></div>
+        <div class="output">
+          <div class="output-icon" aria-hidden="true"><i></i></div>
+          <div><strong>Print label</strong><p id="print-size">60 × 20 mm · 600 dpi PNG</p></div>
+        </div>
+        <div class="actions">
+          <button class="secondary" type="button" id="metadata" disabled>Export JSON</button>
+          <button class="primary" type="submit" id="preview" disabled>Preview label <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+  </div>
+</main>
+<template id="field-template">
+  <div class="field">
+    <div class="field-head"><label></label><span class="confidence"></span></div>
+    <input type="text" maxlength="60" spellcheck="false" autocomplete="off" required>
+    <p class="field-detail" hidden></p>
+  </div>
+</template>
+<dialog id="print-dialog" aria-labelledby="print-title">
+  <section class="dialog-inner">
+    <div class="dialog-head">
+      <div><h2 id="print-title">Print preview</h2><p>Catalogue label · 60 × 20 mm · 600 dpi</p></div>
+      <form method="dialog"><button class="close" aria-label="Close print preview">×</button></form>
+    </div>
+    <div class="paper"><img id="print-image" alt="Print-ready label with the reviewed card details"></div>
+    <div class="dialog-actions">
+      <button class="secondary" id="download-csv" type="button">Download CSV</button>
+      <button class="primary" id="download-png" type="button">Download PNG <span aria-hidden="true">↓</span></button>
+    </div>
+  </section>
+</dialog>
+</body>
+</html>

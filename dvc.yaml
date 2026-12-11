@@ -1,0 +1,12 @@
+stages:
+  prepare-labels:
+    cmd: python dataset.py generate data/labels --count 72 --seed 812
+    deps:
+      - dataset.py
+      - label.py
+      - ocr.py
+      - requirements.txt
+      - ui/fonts/jetbrains-mono.ttf
+      - ui/fonts/manrope.ttf
+    outs:
+      - data/labels

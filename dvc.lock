@@ -1,0 +1,35 @@
+schema: '2.0'
+stages:
+  prepare-labels:
+    cmd: python dataset.py generate data/labels --count 72 --seed 812
+    deps:
+    - path: dataset.py
+      hash: md5
+      md5: 166a018d9c99a6223a25c542e7fafe10
+      size: 5430
+    - path: label.py
+      hash: md5
+      md5: 155e7192a9aa76665c5ea082a3016812
+      size: 6039
+    - path: ocr.py
+      hash: md5
+      md5: 719dc34f06145b4576a9d1601ae9bb2a
+      size: 4016
+    - path: requirements.txt
+      hash: md5
+      md5: ee3f58f62df8ee74ff01bbbd4e3149c9
+      size: 78
+    - path: ui/fonts/jetbrains-mono.ttf
+      hash: md5
+      md5: 4d05bb0e4a6903fc39fac52353f8e3d9
+      size: 187208
+    - path: ui/fonts/manrope.ttf
+      hash: md5
+      md5: 946beb949095146693eb61281f15d355
+      size: 164700
+    outs:
+    - path: data/labels
+      hash: md5
+      md5: 02851ffd72705c19dc9f1c243e773bd1.dir
+      size: 2638593
+      nfiles: 73
